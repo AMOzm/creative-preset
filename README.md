@@ -61,6 +61,34 @@ flowchart LR
 
 ## Quick start (no GPU needed)
 
+**Do not open `frontend/index.html` by double-clicking it.** It is a Vite
+entry point, not a standalone HTML page: the browser needs Vite to serve the
+React modules, and the UI needs the backend API for presets and jobs. Start the
+backend and frontend as described below, then open the URL printed by Vite.
+
+On Windows, install Node.js (which includes `npm`) and [uv](https://docs.astral.sh/uv/getting-started/installation/)
+first. Open two PowerShell windows from the project folder:
+
+```powershell
+# Window 1: backend in mock mode (no GPU required)
+cd backend
+uv sync
+uv run uvicorn --factory app.main:create_app --reload --port 8000
+```
+
+```powershell
+# Window 2: frontend
+cd frontend
+npm install
+npm run dev
+```
+
+Open `http://localhost:5173` in your browser. Keep both windows running while
+using the app. The frontend proxies `/api` requests to the backend on port
+8000.
+
+The commands below show the same quick start for macOS/Linux:
+
 ```bash
 # backend, mock mode
 cd backend
